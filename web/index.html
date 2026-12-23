@@ -2,31 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b0a">
+  <meta name="color-scheme" content="dark">
   <title>Spoola</title>
   <link rel="stylesheet" href="/player.css">
 </head>
 <body>
+  <div class="atmosphere" aria-hidden="true">
+    <img id="glow-a" alt="">
+    <img id="glow-b" alt="">
+    <div class="veil"></div>
+  </div>
   <main class="station">
     <header>
-      <span>Spoola</span>
-      <span class="live"><span class="dot"></span> Live</span>
+      <span class="mark">Spoola</span>
+      <span class="live"><span class="dot" aria-hidden="true"></span> Live</span>
     </header>
-    <div class="sleeve">
-      <img id="cover" alt="" hidden>
-      <div id="placeholder" class="placeholder"></div>
+    <div class="stage">
+      <div class="sleeve">
+        <img id="cover-a" class="cover" alt="">
+        <img id="cover-b" class="cover" alt="">
+        <div id="placeholder" class="placeholder"></div>
+      </div>
+      <div class="panel">
+        <div class="copy">
+          <h1 id="title"></h1>
+          <p id="artist" class="artist"></p>
+          <p id="album" class="album"></p>
+        </div>
+        <div class="progress">
+          <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+          <div class="times">
+            <span id="elapsed">0:00</span>
+            <span id="total">0:00</span>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play" type="button" aria-label="Play" aria-pressed="false">
+            <span class="glyph" aria-hidden="true">
+              <svg class="icon-play" viewBox="0 0 12 12" fill="currentColor">
+                <path d="M0 1.55A1.75 1.75 0 0 1 2.56 0L11.06 4.45A1.75 1.75 0 0 1 11.06 7.55L2.56 12A1.75 1.75 0 0 1 0 10.45Z"/>
+              </svg>
+              <svg class="icon-stop" viewBox="0 0 12 12" fill="currentColor">
+                <rect width="12" height="12" rx="1.75"/>
+              </svg>
+            </span>
+          </button>
+          <label class="volume" style="--volume: 0.85">
+            <svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M4.2 9h2.4L11 5.4v13.2L6.6 15H4.2a1.2 1.2 0 0 1-1.2-1.2v-3.6A1.2 1.2 0 0 1 4.2 9z"/>
+              <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.2 8.4a4.6 4.6 0 0 1 0 7.2M17.8 6.2a7.4 7.4 0 0 1 0 11.6"/>
+            </svg>
+            <input id="volume" type="range" min="0" max="100" value="85" step="1" aria-label="Volume">
+          </label>
+        </div>
+        <p id="upnext" class="upnext" hidden>
+          <img id="upnext-art" alt="">
+          <span class="upnext-copy">
+            <span class="label">Up next</span>
+            <span id="upnext-name"></span>
+          </span>
+        </p>
+        <p id="message" role="status"></p>
+      </div>
     </div>
-    <h1 id="title"></h1>
-    <p id="artist" class="artist"></p>
-    <p id="album" class="album"></p>
-    <p id="upnext" class="upnext" hidden><span class="label">Next</span> <span id="upnext-name"></span></p>
-    <div class="meter" aria-hidden="true"><div id="bar"></div></div>
-    <div class="times">
-      <span id="elapsed">0:00</span>
-      <span id="total">0:00</span>
-    </div>
-    <button id="play" type="button">Play</button>
-    <p id="message" role="status"></p>
   </main>
   <audio id="audio-a" preload="none"></audio>
   <audio id="audio-b" preload="none"></audio>
