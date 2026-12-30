@@ -1,0 +1,71 @@
+/* Background glow, veil, and the record sleeve. */
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--bg);
+}
+
+.atmosphere img {
+  position: absolute;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
+  object-fit: cover;
+  filter: blur(72px) saturate(1.4);
+  transform: scale(1.06);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.atmosphere img.on { opacity: 0.5; }
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 18%, transparent 0%, rgba(12, 11, 10, 0.28) 42%, rgba(12, 11, 10, 0.78) 100%),
+    linear-gradient(180deg, rgba(12, 11, 10, 0.2), rgba(12, 11, 10, 0.72));
+}
+
+.sleeve {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--sleeve);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.cover, .placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.45s ease, transform 0.8s ease;
+}
+
+.cover.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.placeholder {
+  background:
+    radial-gradient(circle at 50% 50%, #3a342e 0 14%, #1b1916 15% 16.5%, #2c2824 18% 34%, #141210 35.5% 37%, #241f1c 39% 100%);
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+body.has-art .placeholder { opacity: 0; }

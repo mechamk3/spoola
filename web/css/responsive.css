@@ -1,0 +1,44 @@
+/* Wide-screen layout and motion preferences. */
+
+@media (min-width: 48rem) and (min-aspect-ratio: 4/3) {
+  :root {
+    --cover: min(24rem, calc(100dvh - 8.5rem));
+    --panel: 22.5rem;
+    --title: clamp(1.85rem, 2.4vw, 2.35rem);
+  }
+
+  .station {
+    width: min(calc(var(--cover) + var(--panel) + 2.75rem), calc(100vw - 4rem));
+    padding: 1.5rem 0;
+  }
+
+  header {
+    margin-bottom: 1.15rem;
+  }
+
+  .stage {
+    grid-template-columns: var(--cover) minmax(18rem, var(--panel));
+    align-items: stretch;
+    gap: 2.75rem;
+  }
+
+  .sleeve {
+    width: var(--cover);
+  }
+
+  .panel {
+    min-height: var(--cover);
+  }
+
+  .copy { margin-top: 0; }
+
+  .upnext { margin-top: 1.35rem; }
+
+  #message { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover, .atmosphere img, #play, #play::before, .placeholder, .volume-icon, .volume input, .volume input::-webkit-slider-thumb, .volume input::-moz-range-thumb, .glyph svg, .volume-icon .wave, .volume-icon .mute-x { transition: none; }
+  #play:active, .volume:hover .volume-icon { transform: none; }
+  body.listening .dot { animation: none; }
+}

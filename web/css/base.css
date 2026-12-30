@@ -1,0 +1,52 @@
+/* Font, design tokens, and the page shell. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0b0a;
+  --fg: #f6f1e8;
+  --muted: color-mix(in oklab, var(--fg) 64%, transparent);
+  --line: color-mix(in oklab, var(--fg) 16%, transparent);
+  --sleeve: #161412;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  --page: 1.25rem;
+  --gap: 1.25rem;
+  --radius: 1rem;
+  --cover: 22.5rem;
+  --panel: 22.5rem;
+  --title: clamp(1.6rem, 5.4vw, 2rem);
+  --artist: 1rem;
+  --album: 0.875rem;
+  --meta: 0.75rem;
+  --label: 0.6875rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
