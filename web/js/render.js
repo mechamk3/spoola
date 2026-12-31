@@ -75,10 +75,17 @@ function showCover(track) {
   }, { once: true });
 }
 
+// Only touch the DOM when the text actually changes. The station polls
+// every few seconds, and rewriting the same string would restart the
+// marquee cycle before a long title ever reaches its end.
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
+}
+
 export function showTrack(track) {
-  refs.title.textContent = track.title;
-  refs.artist.textContent = track.artist || "";
-  refs.album.textContent = track.album && track.album !== track.title ? track.album : "";
+  setText(refs.title, track.title);
+  setText(refs.artist, track.artist || "");
+  setText(refs.album, track.album && track.album !== track.title ? track.album : "");
   document.title = track.artist ? track.title + " — " + track.artist : track.title;
   showCover(track);
 }
